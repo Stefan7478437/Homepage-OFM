@@ -183,6 +183,27 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) focusSearch();
     });
+
+    const prefetchedLinks = new WeakSet();
+
+    function prefetchLink(event) {
+      const anchor = event.target instanceof Element
+        ? event.target.closest('a[href]')
+        : null;
+      if (!anchor || prefetchedLinks.has(anchor)) return;
+
+      const url = new URL(anchor.href, window.location.href);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+      prefetchedLinks.add(anchor);
+      const prefetch = document.createElement('link');
+      prefetch.rel = 'prefetch';
+      prefetch.href = url.href;
+      document.head.appendChild(prefetch);
+    }
+
+    document.addEventListener('pointerover', prefetchLink);
+    document.addEventListener('focusin', prefetchLink);
   </script>
 </body>
 </html>
