@@ -145,7 +145,7 @@
               <input value="en" name="hl" type="hidden">
               <input name="source" type="hidden" value="hp">
               <div class="ds" style="height:32px;margin:4px 0">
-                <input autofocus autocomplete="off" class="lst" title="Google Search" maxlength="2048" name="q" size="57" dir="ltr" spellcheck="false">
+                <input id="google-search" autofocus autocomplete="off" class="lst" title="Google Search" maxlength="2048" name="q" size="57" dir="ltr" spellcheck="false">
               </div>
               <br style="line-height:0">
               <span class="ds"><span class="lsbb"><input class="lsb" value="Google Search" name="btnG" type="submit"></span></span>
@@ -169,5 +169,20 @@
       <p style="color:#767676;font-size:8pt">© 2018 - <a href="https://www.google.com/intl/en/policies/privacy/">Privacy</a> - <a href="https://www.google.com/intl/en/policies/terms/">Terms</a></p>
     </span>
   </center>
+  <script>
+    const searchInput = document.getElementById('google-search');
+
+    function focusSearch() {
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.select();
+      }
+    }
+
+    window.addEventListener('pageshow', focusSearch);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) focusSearch();
+    });
+  </script>
 </body>
 </html>
